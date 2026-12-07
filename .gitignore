@@ -12,3 +12,4 @@ build/
 # Scraper output
 /books.json
 /errors.json
+.env

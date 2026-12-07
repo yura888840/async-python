@@ -1,6 +1,6 @@
 import asyncio
 import httpx
-from books_async.web_scraping_async import get_document_async
+from async_python.web_scraping_async import get_document_async
 
 async def fetch_with_mock(handler):
     async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
@@ -12,7 +12,7 @@ async def fetch_with_mock(handler):
 
 
 def test_retries_after_429_and_returns_book(monkeypatch):
-    monkeypatch.setattr("books_async.web_scraping_async.MAX_RETRIES", 3)
+    monkeypatch.setattr("async_python.web_scraping_async.MAX_RETRIES", 3)
     requests = []
 
     def handler(request):
@@ -30,7 +30,7 @@ def test_retries_after_429_and_returns_book(monkeypatch):
 
 
 def test_stops_after_three_retries(monkeypatch):
-    monkeypatch.setattr("books_async.web_scraping_async.MAX_RETRIES", 3)
+    monkeypatch.setattr("async_python.web_scraping_async.MAX_RETRIES", 3)
     requests = []
 
     def handler(request):

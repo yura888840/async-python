@@ -5,14 +5,10 @@ from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 import json
 
-BASE_URL = "https://books.toscrape.com/catalogue/"
-
-BOOK_LINK_CSS_SELECTOR = 'article.product_pod h3 a'
-NEXT_PAGE_CSS_SELECTOR = "li.next a"
-
-BOOKS_PER_PAGE = 3
-MAX_PAGES = 301
-MAX_RETRIES = 3
+from .config import (
+    BASE_URL, BOOK_LINK_CSS_SELECTOR, BOOKS_PER_PAGE, MAX_PAGES, MAX_RETRIES,
+    NEXT_PAGE_CSS_SELECTOR,
+)
 
 def get_start_url():
     return f"{BASE_URL}page-1.html"
@@ -83,7 +79,7 @@ def extract_book_data(soup, link):
 def crawl_book_pages(client, soup, page_url, errors):
     page_books = []
 
-    for anchor in soup.select(BOOK_LINK_CSS_SELECTOR + "[href]", limit=3):
+    for anchor in soup.select(BOOK_LINK_CSS_SELECTOR + "[href]", limit=BOOKS_PER_PAGE):
         link = urljoin(page_url, anchor["href"])
         html, req_time, error = get_document(client, link)
 
@@ -120,7 +116,7 @@ def run_sync():
     url = get_start_url()
 
     with httpx.Client() as client:
-        while url and pages_read < 300:
+        while url and pages_read < MAX_PAGES:
             html, req_time, error = get_document(client, url)
 
             if error is not None:
