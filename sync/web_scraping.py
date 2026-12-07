@@ -119,7 +119,7 @@ def run_sync():
     pages_read = 0
     url = get_start_url()
 
-    with httpx.Client(timeout=0.5, trust_env=False) as client:
+    with httpx.Client() as client:
         while url and pages_read < 300:
             html, req_time, error = get_document(client, url)
 
