@@ -7,7 +7,7 @@ This project compares two ways to scrape [Books to Scrape](https://books.toscrap
 Use Python 3.9 or later. From the repository root, install the dependencies and run either mode.
 
 ```bash
-python -m pip install httpx beautifulsoup4
+python -m pip install -e .
 python main.py sync
 python main.py async
 ```
