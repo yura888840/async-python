@@ -12,4 +12,4 @@ python main.py sync
 python main.py async
 ```
 
-Each run overwrites `books.json` and `errors.json` in the current directory. The terminal summary shows pages visited, books collected, errors, and elapsed time so you can compare the two modes.
+Both modes overwrite `books.json` in the current directory. Sync mode also writes `errors.json`. The terminal summary shows pages visited, books collected, errors, and elapsed time so you can compare the two modes.
