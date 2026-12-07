@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from async-python!")
+"""Synchronous and asynchronous book scrapers."""

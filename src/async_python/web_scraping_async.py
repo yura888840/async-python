@@ -7,16 +7,10 @@ from httpx import HTTPError
 from urllib.parse import urljoin
 import asyncio
 
-BASE_URL = "https://books.toscrape.com/catalogue/"
-
-BOOK_LINK_CSS_SELECTOR = 'article.product_pod h3 a'
-NEXT_PAGE_CSS_SELECTOR = "li.next a"
-
-BOOKS_PER_PAGE = 3
-MAX_CONCURRENT_REQUESTS = 10
-MAX_PAGES = 301
-
-MAX_RETRIES = 3
+from .config import (
+    BASE_URL, BOOK_LINK_CSS_SELECTOR, BOOKS_PER_PAGE, MAX_CONCURRENT_REQUESTS,
+    MAX_PAGES, MAX_RETRIES, NEXT_PAGE_CSS_SELECTOR,
+)
 
 def write_books_data_to_file(books_data):
     with open("books.json", "w", encoding="utf-8") as file:

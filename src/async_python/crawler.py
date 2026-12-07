@@ -92,17 +92,18 @@ async def run_async_with_task_group():
 
 
 
-total_documents, total_errors, elapsed = run_sync()
-print(f"Total documents: {total_documents}, Total errors: {total_errors}, Elapsed time: {elapsed:.2f} sec")
-# Total documents: 93, Total errors: 7, Elapsed time: 0.19 sec
+if __name__ == "__main__":
+    total_documents, total_errors, elapsed = run_sync()
+    print(f"Total documents: {total_documents}, Total errors: {total_errors}, Elapsed time: {elapsed:.2f} sec")
+    # Total documents: 93, Total errors: 7, Elapsed time: 0.19 sec
 
 
-#asyncio.run(run_async())
-# batch_start = time.perf_counter()
-# asyncio.run(run_async_with_task_group())
-# elapsed = time.perf_counter() - batch_start
+    #asyncio.run(run_async())
+    # batch_start = time.perf_counter()
+    # asyncio.run(run_async_with_task_group())
+    # elapsed = time.perf_counter() - batch_start
 
-print(f"Async processing: Elapsed time: {elapsed:.2f} sec")
-# Async processing: Elapsed time: 0.60 sec  - 3 workers
+    print(f"Async processing: Elapsed time: {elapsed:.2f} sec")
+    # Async processing: Elapsed time: 0.60 sec  - 3 workers
 
-# Async processing: Elapsed time: 0.46 sec - 100 workers
+    # Async processing: Elapsed time: 0.46 sec - 100 workers

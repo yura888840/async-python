@@ -8,11 +8,11 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.mode == "sync":
-        from sync.web_scraping import run_sync
+        from .web_scraping import run_sync
 
         result = run_sync()
     else:
-        from books_async.web_scraping_async import run_async
+        from .web_scraping_async import run_async
 
         result = asyncio.run(run_async())
 
